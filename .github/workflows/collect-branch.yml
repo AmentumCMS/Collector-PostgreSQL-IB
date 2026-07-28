@@ -46,7 +46,7 @@ jobs:
 
       - name: Run Skopeo Sync
         run: |
-          skopeo sync \
+          skopeo sync --scoped \
             --src yaml --dest dir \
             ${{ vars.COLLECTOR }}.yml \
             ${{ vars.COLLECTOR }}
@@ -72,7 +72,7 @@ jobs:
 
       - name: Directory Contents
         run: |
-          echo -e "Directory Contents\n$(ls -lAhS *)"
+          echo -e "Directory Contents\n$(ls -1Ssh *)"
           echo -e "\n\nDirectory Size\n$(du -hd1)"
 
       - name: TARchive Skopeo Output
@@ -451,7 +451,7 @@ jobs:
 
   MakeISO:
     runs-on: ubuntu-latest
-    needs: [Date, Code, Skopeo]
+    needs: [Date, Code, Skopeo, Scan]
     env:
       GH_TOKEN: ${{ github.token }}
     permissions:
