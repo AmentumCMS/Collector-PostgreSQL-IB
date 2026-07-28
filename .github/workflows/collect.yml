@@ -229,7 +229,7 @@ jobs:
         with:
           name: evidence-trivy-report
           path: trivy-report.txt
-          
+
   Code:
     needs: [Date]
     runs-on: ubuntu-latest
